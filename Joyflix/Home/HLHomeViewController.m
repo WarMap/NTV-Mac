@@ -366,6 +366,44 @@ typedef enum : NSUInteger {
         configuration.userContentController = userContentController;
     }
 
+    // 可可影视默认的 4K 线路仅供其手机 App 使用；出现限制提示时，
+    // 点击站点已有的 FF 网页线路，保留站点自身的选集和播放器逻辑。
+    NSString *playbackFallbackJS =
+        @"(() => {"
+        @"  if (!/^kkys[0-9]+\\.com$/i.test(location.hostname) || !location.pathname.startsWith('/play/')) return;"
+        @"  let switched = false;"
+        @"  const observer = new MutationObserver(scheduleCheck);"
+        @"  let pending = false;"
+        @"  function scheduleCheck() {"
+        @"    if (pending || switched) return;"
+        @"    pending = true;"
+        @"    requestAnimationFrame(() => { pending = false; checkPlayback(); });"
+        @"  }"
+        @"  function checkPlayback() {"
+        @"    if (switched || !document.body) return;"
+        @"    const restricted = Array.from(document.body.querySelectorAll('*')).some(el => {"
+        @"      const isRestricted = node => node.textContent.replace(/\\s+/g, '').includes('当前线路仅供APP端观看');"
+        @"      if (!isRestricted(el) || Array.from(el.children).some(isRestricted)) return false;"
+        @"      return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';"
+        @"    });"
+        @"    if (!restricted) return;"
+        @"    const line = Array.from(document.querySelectorAll('a')).find(el =>"
+        @"      /^FF线路/.test(el.textContent.replace(/\\s+/g, '')) && el.getClientRects().length > 0);"
+        @"    if (!line) return;"
+        @"    switched = true;"
+        @"    observer.disconnect();"
+        @"    line.click();"
+        @"  }"
+        @"  observer.observe(document, { childList: true, subtree: true, characterData: true,"
+        @"    attributes: true, attributeFilter: ['class', 'style', 'hidden'] });"
+        @"  scheduleCheck();"
+        @"  setTimeout(() => observer.disconnect(), 15000);"
+        @"})();";
+    [userContentController addUserScript:[[WKUserScript alloc]
+        initWithSource:playbackFallbackJS
+        injectionTime:WKUserScriptInjectionTimeAtDocumentEnd
+        forMainFrameOnly:YES]];
+
     // 注入隐藏滚动条的JS
     NSString *js = @"(function hideScrollbarsAllFrames(){\
         function injectStyle(doc){\
