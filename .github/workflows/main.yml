@@ -6,6 +6,9 @@ on:
       - 'v*'   # 推送 tag 时触发
   workflow_dispatch:  # 也支持手动触发
 
+permissions:
+  contents: write   # 创建 Release 并上传产物需要写权限
+
 jobs:
   build:
     runs-on: macos-latest
