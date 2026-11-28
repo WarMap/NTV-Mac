@@ -30,7 +30,7 @@
 > 只想要源码自己打包？按下面步骤即可，不需要任何额外依赖。
 
 - 环境：macOS + Xcode 12 或更高版本
-- ① 克隆仓库：`git clone https://github.com/fengjiu/NTV-Mac.git`
+- ① 克隆仓库：`git clone https://github.com/WarMap/NTV-Mac.git`
 - ② 双击打开 `Joyflix.xcodeproj`
 - ③ 在 `Signing & Capabilities` 中选择你自己的 Team（个人免费 Team 也可以）
 - ④ 选择 `Joyflix` scheme 按 `⌘R` 运行；打包用 `Product → Archive`
@@ -118,7 +118,7 @@
 ### 🙏 源码来源
 
 - 本项目基于 [jeffernn/Joyflix-Mac-Objective-C](https://github.com/jeffernn/Joyflix-Mac-Objective-C)（Apache-2.0）修改，感谢原作者。
-- 本仓库地址：[fengjiu/NTV-Mac](https://github.com/fengjiu/NTV-Mac)
+- 本仓库地址：[WarMap/NTV-Mac](https://github.com/WarMap/NTV-Mac)
 
 ---
 
