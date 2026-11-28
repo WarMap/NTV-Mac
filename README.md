@@ -25,6 +25,18 @@
 </p
 
 ---
+## 🛠 本地编译
+
+> 只想要源码自己打包？按下面步骤即可，不需要任何额外依赖。
+
+- 环境：macOS + Xcode 12 或更高版本
+- ① 克隆仓库：`git clone https://github.com/fengjiu/Joyflix-Mac.git`
+- ② 双击打开 `Joyflix.xcodeproj`
+- ③ 在 `Signing & Capabilities` 中选择你自己的 Team（个人免费 Team 也可以）
+- ④ 选择 `Joyflix` scheme 按 `⌘R` 运行；打包用 `Product → Archive`
+- 推送 `v*` 形式的 tag（如 `v1.0.0`）会触发 GitHub Actions 自动构建通用架构 `.app` 并发 Release
+
+---
 ## ‼️优选网站功能
 
 - 内置影视的加载速度取决于你的网速，可能因为网络环境问题加载慢或无法加载，如遇以上问题请切换或开启优选网站自动优选功能
@@ -102,6 +114,13 @@
 
 ---
 
+
+### 🙏 源码来源
+
+- 本项目基于 [jeffernn/Joyflix-Mac-Objective-C](https://github.com/jeffernn/Joyflix-Mac-Objective-C)（Apache-2.0）修改，感谢原作者。
+- 本仓库地址：[fengjiu/Joyflix-Mac](https://github.com/fengjiu/Joyflix-Mac)
+
+---
 
 ## 🚀 欢迎加入我们的 Telegram 社区！
 
