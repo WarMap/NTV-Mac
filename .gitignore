@@ -15,3 +15,4 @@ xcuserdata/
 *.bak
 *.orig
 *.moved-aside
+build-ci/
